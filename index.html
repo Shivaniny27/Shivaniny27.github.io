@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,20 +11,12 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
-
-/* CURSOR */
 #cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .2s,height .2s,background .2s}
 #cursor-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,60,110,0.5);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s}
-
-/* NOISE */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:0.5}
-
-/* PARTICLES */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='white' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:0.5}
 #particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .particle{position:absolute;border-radius:50%;animation:float linear infinite;opacity:0}
 @keyframes float{0%{transform:translateY(100vh) translateX(0) scale(0);opacity:0}10%{opacity:1}90%{opacity:0.5}100%{transform:translateY(-20vh) translateX(var(--dx)) scale(1.5);opacity:0}}
-
-/* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 4rem;border-bottom:1px solid var(--border);backdrop-filter:blur(24px);background:rgba(7,7,13,0.85);transition:padding .3s}
 nav.scrolled{padding:.7rem 4rem;border-bottom-color:rgba(255,60,110,0.15)}
 .nav-logo{font-family:var(--font-display);font-size:1.7rem;letter-spacing:.05em;color:var(--text);text-decoration:none;position:relative}
@@ -35,8 +28,6 @@ nav.scrolled{padding:.7rem 4rem;border-bottom-color:rgba(255,60,110,0.15)}
 .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--accent);transition:width .25s}
 .nav-links a:hover{color:var(--accent)}
 .nav-links a:hover::after{width:100%}
-
-/* HERO */
 #hero{min-height:100vh;display:flex;align-items:center;padding:8rem 4rem 4rem;position:relative;overflow:hidden}
 .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,60,110,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,60,110,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridShift 20s linear infinite}
 @keyframes gridShift{to{background-position:60px 60px}}
@@ -60,8 +51,6 @@ h1.hero-name .line2{-webkit-text-stroke:1.5px var(--text);color:transparent;disp
 .bounce{animation:bounce 2s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-
-/* BUTTONS */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 2rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .25s;cursor:none;border:none;position:relative;overflow:hidden}
 .btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.05);transform:translateX(-100%);transition:transform .3s}
 .btn:hover::after{transform:translateX(0)}
@@ -69,14 +58,10 @@ h1.hero-name .line2{-webkit-text-stroke:1.5px var(--text);color:transparent;disp
 .btn-primary:hover{background:#e02358;transform:translateY(-3px);box-shadow:0 12px 40px rgba(255,60,110,.4)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
-
-/* SECTIONS */
 section{padding:7rem 4rem;position:relative}
 .section-label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
 .section-label::before{content:attr(data-num);color:var(--muted)}
 h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5rem);letter-spacing:.02em;line-height:.95;margin-bottom:4rem}
-
-/* REVEAL */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .7s ease,transform .7s ease}
@@ -84,16 +69,12 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .reveal-right{opacity:0;transform:translateX(40px);transition:opacity .7s ease,transform .7s ease}
 .reveal-right.visible{opacity:1;transform:translateX(0)}
 .stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}
-
-/* MARQUEE */
 .marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;background:var(--surface)}
 .marquee-track{display:flex;gap:3rem;animation:marquee 22s linear infinite;white-space:nowrap;width:max-content}
 .marquee-track:hover{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .marquee-item{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:1rem}
 .marquee-item span{color:var(--accent)}
-
-/* ABOUT */
 #about{border-top:1px solid var(--border)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
 .about-text p{color:var(--muted);line-height:1.9;margin-bottom:1.2rem}
@@ -104,16 +85,13 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .stat-card:hover::before{opacity:1}
 .stat-card:hover{border-color:rgba(255,60,110,.4);transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,60,110,.1)}
 .stat-num{font-family:var(--font-display);font-size:3rem;color:var(--accent);line-height:1;margin-bottom:.3rem}
-.stat-label{font-size:.7rem;color:var(--muted);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.08em}
-.about-right{display:flex;flex-direction:column;gap:1.2rem}
-.info-row{display:flex;gap:1rem;align-items:baseline;padding-bottom:1rem;border-bottom:1px solid var(--border);transition:border-color .2s}
-.info-row:hover{border-bottom-color:rgba(255,60,110,.3)}
-.info-key{font-family:var(--font-mono);font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);min-width:100px}
-.info-val{font-size:.95rem;color:var(--text)}
+.stat-label{font-size:.7rem;color:var(--muted);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.about-info{display:flex;flex-direction:column;gap:1.5rem}
+.info-row{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.info-key{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.info-val{font-size:.85rem;color:var(--text);text-align:right}
 .info-val a{color:var(--accent3);text-decoration:none}
 .info-val a:hover{text-decoration:underline}
-
-/* SKILLS */
 #skills{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
 .skill-group{border:1px solid var(--border);border-radius:4px;padding:1.8rem;background:var(--bg);transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
@@ -125,8 +103,6 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
 .skill-tag{font-size:.7rem;color:var(--text);background:rgba(255,255,255,.04);border:1px solid var(--border);padding:.3rem .75rem;border-radius:2px;font-family:var(--font-mono);transition:all .2s;cursor:default}
 .skill-tag:hover{background:rgba(255,60,110,.1);border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-
-/* EXPERIENCE */
 #experience{border-top:1px solid var(--border)}
 .timeline{position:relative;max-width:880px}
 .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3),transparent)}
@@ -146,8 +122,6 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .timeline-bullets li{font-size:.88rem;color:var(--muted);line-height:1.75;padding-left:1.2rem;position:relative;transition:color .2s}
 .timeline-bullets li::before{content:'›';position:absolute;left:0;color:var(--accent);transition:transform .2s}
 .timeline-item:hover .timeline-bullets li::before{transform:translateX(2px)}
-
-/* PROJECTS */
 #projects{background:var(--surface);border-top:1px solid var(--border)}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem}
 .project-card{border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--bg);transition:border-color .3s,transform .3s,box-shadow .3s;display:flex;flex-direction:column;position:relative}
@@ -165,8 +139,6 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
 .stack-tag{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;color:var(--accent3);background:rgba(0,212,170,.07);border:1px solid rgba(0,212,170,.18);padding:.2rem .55rem;border-radius:2px;transition:all .2s}
 .project-card:hover .stack-tag{background:rgba(0,212,170,.12)}
-
-/* HACKATHONS */
 #hackathons{border-top:1px solid var(--border)}
 .hacks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
 .hack-card{border:1px solid var(--border);border-radius:4px;padding:1.8rem;background:var(--surface);transition:all .3s;position:relative;overflow:hidden}
@@ -177,8 +149,6 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .hack-name{font-weight:500;font-size:1rem;color:var(--text);margin-bottom:.3rem}
 .hack-org{font-family:var(--font-mono);font-size:.64rem;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
 .hack-result{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6rem;color:var(--yellow);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);padding:.2rem .6rem;border-radius:2px;text-transform:uppercase;letter-spacing:.08em}
-
-/* EDUCATION */
 #education{background:var(--surface);border-top:1px solid var(--border)}
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .edu-card{border:1px solid var(--border);border-radius:4px;padding:2rem;background:var(--bg);transition:all .3s;position:relative;overflow:hidden}
@@ -190,8 +160,6 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .edu-meta{display:flex;gap:1.5rem}
 .edu-meta span{font-family:var(--font-mono);font-size:.64rem;color:var(--muted)}
 .edu-meta .highlight{color:var(--accent)}
-
-/* VOLUNTEER */
 #volunteer{border-top:1px solid var(--border)}
 .vol-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .vol-card{border:1px solid var(--border);border-radius:4px;padding:1.8rem;background:var(--surface);transition:all .3s}
@@ -202,55 +170,38 @@ h2.section-title{font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5.5r
 .vol-bullets{list-style:none;margin-top:.8rem;display:flex;flex-direction:column;gap:.4rem}
 .vol-bullets li{font-size:.85rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.7}
 .vol-bullets li::before{content:'—';position:absolute;left:0;color:var(--accent3);font-size:.7rem}
-
-/* ACHIEVEMENTS */
 #achievements{background:var(--surface);border-top:1px solid var(--border)}
 .ach-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:960px}
 .ach-item{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;border:1px solid var(--border);border-radius:4px;background:var(--bg);transition:all .3s}
 .ach-item:hover{border-color:rgba(124,58,237,.4);transform:translateX(4px)}
 .ach-icon{font-size:1.4rem;flex-shrink:0}
 .ach-text{font-size:.88rem;color:var(--muted);line-height:1.7}
-
-/* CONTACT */
 #contact{border-top:1px solid var(--border);text-align:center;padding:7rem 4rem;position:relative;overflow:hidden}
 .contact-glow{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,60,110,.06) 0%,transparent 65%);pointer-events:none}
 .contact-inner{max-width:640px;margin:0 auto;position:relative;z-index:1}
 #contact h2{font-family:var(--font-display);font-size:clamp(3rem,8vw,6.5rem);line-height:.92;margin-bottom:1.5rem;letter-spacing:.02em}
 #contact h2 span{-webkit-text-stroke:1.5px var(--text);color:transparent;display:block}
 .contact-sub{color:var(--muted);margin-bottom:3rem;font-size:1rem;line-height:1.8}
-.contact-links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
-.contact-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text);text-decoration:none;padding:.8rem 1.8rem;border:1px solid var(--border);border-radius:2px;transition:all .25s}
-.contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 30px rgba(255,60,110,.2)}
-
-/* FOOTER */
-footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.1em}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-  nav{padding:1rem 1.5rem}.nav-links{display:none}
-  section,#hero,#contact{padding:5rem 1.5rem 3rem}
-  .about-grid,.edu-grid,.vol-grid,.ach-list,.projects-grid,.hacks-grid{grid-template-columns:1fr;gap:1.5rem}
-  footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
-  .hero-scroll{left:1.5rem}
-  #cursor,#cursor-ring{display:none}
-  body{cursor:auto}
-}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.contact-link{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:.9rem 1.8rem;border-radius:2px;transition:all .25s}
+.contact-link:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+footer{padding:1.5rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.1em}
+@media(max-width:900px){nav{padding:1rem 2rem}.nav-links{gap:1rem}section{padding:5rem 2rem}#hero{padding:7rem 2rem 4rem}.about-grid{gap:3rem}.hero-scroll{left:2rem}}
+@media(max-width:600px){body{cursor:auto}#cursor,#cursor-ring{display:none}nav{padding:1rem 1.2rem}.nav-links{gap:.7rem}.nav-links a{font-size:.52rem}.nav-logo{font-size:1.4rem}section{padding:4rem 1.2rem}#hero{padding:7rem 1.2rem 4rem}.hero-scroll{left:1.2rem}.about-grid,.edu-grid,.vol-grid,.ach-list{grid-template-columns:1fr}.about-grid{gap:2rem}.projects-grid{grid-template-columns:1fr}.projects-grid{gap:1rem}.project-card{min-width:0}.info-row{flex-direction:column;gap:.3rem}.info-val{text-align:left}footer{padding:1.2rem;flex-direction:column;gap:.5rem;text-align:center}.hero-bg-text{font-size:25vw}.hero-name{font-size:clamp(3.5rem,16vw,6rem)}}
 </style>
 </head>
 <body>
-
 <div id="cursor"></div>
 <div id="cursor-ring"></div>
 <div id="particles"></div>
 
 <nav id="navbar">
-  <a href="#hero" class="nav-logo">SN<span>.</span></a>
+  <a href="#hero" class="nav-logo">S<span>.</span>N</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#hackathons">Hackathons</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -262,157 +213,110 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify
   <div class="hero-glow2"></div>
   <div class="hero-bg-text">SHIVANI</div>
   <div class="hero-content">
-    <div class="hero-tag"><span class="live-dot"></span>Graduate Research Assistant · DePaul University, Chicago</div>
+    <div class="hero-tag"><span class="live-dot"></span>Computer Science · Quantum ML · AI</div>
     <h1 class="hero-name">SHIVANI<span class="line2">NYAMGOUDA</span></h1>
-    <p class="hero-desc">From <strong>qubits to production code</strong> — I design molecules with quantum circuits by day and build full-stack systems by night. Currently teaching machines to discover drugs using the laws of quantum physics.</p>
+    <p class="hero-desc">Building at the intersection of <strong>Quantum Computing, AI & Healthcare.</strong> MS Computer Science student at DePaul University, exploring quantum machine learning and intelligent systems that make a real-world impact.</p>
     <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
     </div>
   </div>
-  <div class="hero-scroll"><span class="bounce">↓</span> Scroll</div>
+  <div class="hero-scroll">Scroll to explore</div>
 </section>
 
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span class="marquee-item">Quantum ML <span>✦</span></span><span class="marquee-item">Drug Discovery <span>✦</span></span><span class="marquee-item">C++ / ZeroMQ <span>✦</span></span><span class="marquee-item">Distributed Systems <span>✦</span></span><span class="marquee-item">Django <span>✦</span></span><span class="marquee-item">React.js <span>✦</span></span><span class="marquee-item">PyTorch <span>✦</span></span><span class="marquee-item">Qiskit <span>✦</span></span><span class="marquee-item">LLMs <span>✦</span></span><span class="marquee-item">DePaul University <span>✦</span></span>
-    <span class="marquee-item">Quantum ML <span>✦</span></span><span class="marquee-item">Drug Discovery <span>✦</span></span><span class="marquee-item">C++ / ZeroMQ <span>✦</span></span><span class="marquee-item">Distributed Systems <span>✦</span></span><span class="marquee-item">Django <span>✦</span></span><span class="marquee-item">React.js <span>✦</span></span><span class="marquee-item">PyTorch <span>✦</span></span><span class="marquee-item">Qiskit <span>✦</span></span><span class="marquee-item">LLMs <span>✦</span></span><span class="marquee-item">DePaul University <span>✦</span></span>
+    <div class="marquee-item">Quantum Computing <span>✦</span></div><div class="marquee-item">Machine Learning <span>✦</span></div><div class="marquee-item">Drug Discovery <span>✦</span></div><div class="marquee-item">Healthcare AI <span>✦</span></div><div class="marquee-item">Qiskit <span>✦</span></div><div class="marquee-item">Generative AI <span>✦</span></div><div class="marquee-item">Quantum Computing <span>✦</span></div><div class="marquee-item">Machine Learning <span>✦</span></div><div class="marquee-item">Drug Discovery <span>✦</span></div><div class="marquee-item">Healthcare AI <span>✦</span></div><div class="marquee-item">Qiskit <span>✦</span></div><div class="marquee-item">Generative AI <span>✦</span></div>
   </div>
 </div>
 
 <section id="about">
-  <div class="section-label reveal" data-num="01">About</div>
-  <h2 class="section-title reveal">Who I Am</h2>
+  <div class="section-label reveal" data-num="01">About Me</div>
+  <h2 class="section-title reveal">The Person Behind<br/>The Code</h2>
   <div class="about-grid">
     <div class="about-text reveal-left">
-      <p>I'm a <strong>Master's student in Computer Science</strong> at DePaul University, Chicago, and a Graduate Research Assistant under Prof. Jindi Wu. My research lives at a fascinating crossroads — applying <strong>Quantum Machine Learning to drug discovery</strong>.</p>
-      <p>Before grad school, I built full-stack products, automated workflows with LLMs, and deployed ML systems at startups in India. I've worked across the stack — from Django APIs and React UIs to QGAN pipelines on Qiskit and <strong>distributed C++ engines over ZeroMQ</strong>.</p>
-      <p>I care about building things that are technically rigorous and genuinely useful. Most excited when a hard systems problem meets real-world impact.</p>
-
+      <p>I'm a <strong>Master's student in Computer Science at DePaul University</strong>, where I work as a Graduate Research Assistant under the guidance of <strong>Dr. Jindi Wu</strong>.</p>
+      <p>My research focuses on <strong>Quantum Machine Learning and generative models for drug discovery</strong>, specifically developing a Quantum GAN for generating HCNT1 inhibitor candidates.</p>
+      <p>With a background in Computer Engineering and hands-on experience building AI-powered healthcare applications, I'm interested in exploring how emerging technologies can solve meaningful real-world problems.</p>
+      <p>Outside research, I enjoy building software projects, participating in hackathons, and continuously learning new technologies.</p>
+      <div class="about-stats">
+        <div class="stat-card"><div class="stat-num" data-target="3">0</div><div class="stat-label">Research & AI Projects</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="40">0</div><div class="stat-label">Students Mentored</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="1000">0</div><div class="stat-label">Students Reached</div></div>
+        <div class="stat-card"><div class="stat-num" data-target="4">0</div><div class="stat-label">Hackathons</div></div>
+      </div>
     </div>
-    <div class="about-right reveal-right">
-      <div class="info-row"><span class="info-key">Location</span><span class="info-val">Chicago, Illinois, USA</span></div>
-      <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:shivani27nyamgoud@gmail.com">shivani27nyamgoud@gmail.com</a></span></div>
+    <div class="about-info reveal-right">
+      <div class="info-row"><span class="info-key">Location</span><span class="info-val">Chicago, IL, USA</span></div>
       <div class="info-row"><span class="info-key">University</span><span class="info-val">DePaul University</span></div>
-      <div class="info-row"><span class="info-key">Program</span><span class="info-val">M.S. Computer Science (2025–2027)</span></div>
-      <div class="info-row"><span class="info-key">Research</span><span class="info-val">Quantum ML · Drug Discovery</span></div>
-      <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/shivani-nyamgouda-42786b272/" target="_blank">linkedin.com/in/shivani-nyamgouda</a></span></div>
-      <div class="info-row"><span class="info-key">GitHub</span><span class="info-val"><a href="https://github.com/Shivaniny27" target="_blank">github.com/Shivaniny27</a></span></div>
+      <div class="info-row"><span class="info-key">Degree</span><span class="info-val">MS Computer Science</span></div>
+      <div class="info-row"><span class="info-key">Focus</span><span class="info-val">Quantum ML · AI · Healthcare</span></div>
+      <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:shivani27nyamgoud@gmail.com">shivani27nyamgoud@gmail.com</a></span></div>
+      <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://www.linkedin.com/in/shivani-nyamgouda-42786b272/" target="_blank" rel="noopener noreferrer">linkedin.com/in/shivani-nyamgouda</a></span></div>
+      <div class="info-row"><span class="info-key">GitHub</span><span class="info-val"><a href="https://github.com/Shivaniny27" target="_blank" rel="noopener noreferrer">github.com/Shivaniny27</a></span></div>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="section-label reveal" data-num="02">Skills</div>
-  <h2 class="section-title reveal">Tech Stack</h2>
+  <div class="section-label reveal" data-num="02">Technical Skills</div>
+  <h2 class="section-title reveal">My Toolkit</h2>
   <div class="skills-grid">
-    <div class="skill-group reveal stagger-1"><div class="skill-group-title">Languages</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span></div></div>
-    <div class="skill-group reveal stagger-2"><div class="skill-group-title">AI / ML / QML</div><div class="skill-tags"><span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Qiskit</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">NLP/NLTK</span><span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span></div></div>
-    <div class="skill-group reveal stagger-3"><div class="skill-group-title">GenAI / LLMs</div><div class="skill-tags"><span class="skill-tag">GPT-4o</span><span class="skill-tag">Qwen-72B</span><span class="skill-tag">Mistral-7B</span><span class="skill-tag">LLaMA-2</span><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span></div></div>
-    <div class="skill-group reveal stagger-4"><div class="skill-group-title">Web & Backend</div><div class="skill-tags"><span class="skill-tag">Django</span><span class="skill-tag">DjangoREST</span><span class="skill-tag">React.js</span><span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span><span class="skill-tag">Bootstrap</span></div></div>
-    <div class="skill-group reveal stagger-5"><div class="skill-group-title">Systems & Databases</div><div class="skill-tags"><span class="skill-tag">ZeroMQ</span><span class="skill-tag">Multi-threading</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">SQL</span><span class="skill-tag">CMake</span></div></div>
-    <div class="skill-group reveal stagger-1"><div class="skill-group-title">Tools & Platforms</div><div class="skill-tags"><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Jupyter</span><span class="skill-tag">Google Colab</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Pytesseract</span><span class="skill-tag">Ubuntu</span></div></div>
+    <div class="skill-group reveal stagger-1"><div class="skill-group-title">Quantum Computing</div><div class="skill-tags"><span class="skill-tag">Qiskit</span><span class="skill-tag">Quantum Circuits</span><span class="skill-tag">QML</span><span class="skill-tag">Variational Circuits</span><span class="skill-tag">PennyLane</span></div></div>
+    <div class="skill-group reveal stagger-2"><div class="skill-group-title">AI & Machine Learning</div><div class="skill-tags"><span class="skill-tag">PyTorch</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">CNNs</span><span class="skill-tag">NLP</span><span class="skill-tag">Generative AI</span></div></div>
+    <div class="skill-group reveal stagger-3"><div class="skill-group-title">Programming</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">Java</span><span class="skill-tag">JavaScript</span><span class="skill-tag">SQL</span></div></div>
+    <div class="skill-group reveal stagger-4"><div class="skill-group-title">Web & Backend</div><div class="skill-tags"><span class="skill-tag">Django</span><span class="skill-tag">Flask</span><span class="skill-tag">Streamlit</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">REST APIs</span></div></div>
+    <div class="skill-group reveal stagger-5"><div class="skill-group-title">Data & Tools</div><div class="skill-tags"><span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Git</span><span class="skill-tag">Jupyter</span></div></div>
   </div>
 </section>
 
 <section id="experience">
   <div class="section-label reveal" data-num="03">Experience</div>
-  <h2 class="section-title reveal">Work History</h2>
+  <h2 class="section-title reveal">Where I've Worked</h2>
   <div class="timeline">
-    <div class="timeline-item reveal">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta"><span class="timeline-role">Graduate Research Assistant — Quantum ML</span><span class="timeline-date">Oct 2025 – Present</span></div>
+    <div class="timeline-item reveal-left">
+      <div class="timeline-meta"><span class="timeline-role">Graduate Research Assistant</span><span class="timeline-date">2026 – Present</span></div>
       <div class="timeline-company">DePaul University <span class="company-badge">Research</span></div>
-      <ul class="timeline-bullets">
-        <li>Conducting research under Prof. Jindi Wu on hybrid quantum–classical ML for computational drug discovery, focused on property-driven molecular generation.</li>
-        <li>Designed and built a 7-qubit Quantum GAN pipeline using Qiskit (RY+RZ+CX variational circuit) paired with a classical discriminator via TorchConnector for end-to-end hybrid training.</li>
-        <li>Implemented a hybrid quantum autoencoder/decoder architecture targeting 7-atom molecular fragments extracted from a 19-atom MCS scaffold across 44 training compounds.</li>
-        <li>Applied SELFIES encoding for the discriminator and label encoding on the generator side; developed a template-swap reconstruction approach with position-type constraints and artifact/validity filtering.</li>
-        <li>Achieved high-validity, high-uniqueness molecule generation with an estimated 20% improvement in HCNT target-property alignment over classical baselines in early experiments.</li>
-        <li>Reviewed and synthesized 10+ papers on variational quantum circuits, quantum generative architectures, and QML applications in molecular property prediction.</li>
-      </ul>
+      <ul class="timeline-bullets"><li>Developing a Quantum GAN for molecular generation targeting HCNT1 inhibitor candidates.</li><li>Working with Qiskit, hybrid quantum-classical models, and molecular representations for drug discovery.</li></ul>
     </div>
-    <div class="timeline-item reveal stagger-1">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta"><span class="timeline-role">Software Developer</span><span class="timeline-date">Jul 2024 – Jul 2025</span></div>
-      <div class="timeline-company">Fricentric</div>
-      <ul class="timeline-bullets">
-        <li>Automated end-to-end certificate verification for FSSAI, GST, and Udyam documents using OCR (Pytesseract, OpenCV) and NLP-based text extraction pipelines, processing 2,000+ certificates with a 25% improvement in accuracy.</li>
-        <li>Integrated Qwen-72B and LLaMA-2 into a document intelligence pipeline to extract, classify, and summarize business details from 3,000+ certificates, significantly reducing manual review overhead.</li>
-        <li>Built an image upload feature in Django with NSFW detection using a pre-trained classifier, improving content moderation accuracy by 25% and reducing inappropriate content incidents.</li>
-        <li>Developed and maintained React.js frontend dashboards for internal operations, including certificate review workflows and data visualization for business metrics.</li>
-        <li>Designed and optimized REST APIs in Django REST Framework consumed by both frontend clients and internal automation scripts.</li>
-        <li>Collaborated in an agile team environment, participating in code reviews, sprint planning, and iterative feature delivery across the full stack.</li>
-      </ul>
-    </div>
-    <div class="timeline-item reveal stagger-2">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta"><span class="timeline-role">Freelance Web Developer</span><span class="timeline-date">Feb 2024 – May 2024</span></div>
-      <div class="timeline-company">Simfin BuilWealth <span class="company-badge">Freelance</span></div>
-      <ul class="timeline-bullets">
-        <li>Built a React.js filter page for financial product discovery, improving UX by 30%.</li>
-        <li>Designed Django-based database and REST API managing user data for 500+ users.</li>
-      </ul>
-    </div>
-    <div class="timeline-item reveal stagger-3">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta"><span class="timeline-role">ML Intern</span><span class="timeline-date">Aug 2024 – Sep 2024</span></div>
-      <div class="timeline-company">Suvidha Foundation</div>
-      <ul class="timeline-bullets">
-        <li>Preprocessed 100K+ data points — missing values, normalization, encoding — boosting model accuracy by 20%.</li>
-        <li>Engineered classification and regression models on 10K+ records using precision, recall, AUC-ROC.</li>
-      </ul>
-    </div>
-    <div class="timeline-item reveal stagger-4">
-      <div class="timeline-dot"></div>
-      <div class="timeline-meta"><span class="timeline-role">Web Developer Intern</span><span class="timeline-date">Sep 2023 – Oct 2023</span></div>
-      <div class="timeline-company">Nefertum Team · Internshala</div>
-      <ul class="timeline-bullets">
-        <li>Integrated Django for data storage — 20% improvement in data access efficiency.</li>
-        <li>Leveraged React state management for filtering — 30% increase in retention, 20% boost in conversions.</li>
-      </ul>
+    <div class="timeline-item reveal-left stagger-1">
+      <div class="timeline-meta"><span class="timeline-role">AI/ML Intern</span><span class="timeline-date">2024</span></div>
+      <div class="timeline-company">XRayGen <span class="company-badge">Healthcare AI</span></div>
+      <ul class="timeline-bullets"><li>Built AI-powered medical image analysis workflows using deep learning and generative AI.</li><li>Worked with VGG-16 and Mistral-7B to support fracture prediction and automated diagnostic report generation.</li></ul>
     </div>
   </div>
 </section>
 
 <section id="projects">
-  <div class="section-label reveal" data-num="04">Projects</div>
-  <h2 class="section-title reveal">What I've Built</h2>
+  <div class="section-label reveal" data-num="04">Selected Work</div>
+  <h2 class="section-title reveal">Things I've Built</h2>
   <div class="projects-grid">
     <div class="project-card reveal stagger-1">
-      <div class="project-header"><div class="project-num">01</div><div class="project-icon">🔍</div></div>
-      <div class="project-body">
-        <div class="project-title">File Retrieval Engine</div>
-        <p class="project-desc">Distributed client-server search engine in C++ using ZeroMQ's ROUTER-DEALER pattern. Supports multi-client indexing with an inverted index and multi-term AND queries returning top-10 ranked results. Benchmarked over Project Gutenberg datasets on Ubuntu with up to 4 concurrent clients and 4 worker threads.</p>
-        <div class="project-stack"><span class="stack-tag">C++</span><span class="stack-tag">ZeroMQ</span><span class="stack-tag">Inverted Index</span><span class="stack-tag">Multi-threading</span><span class="stack-tag">CMake</span><span class="stack-tag">Ubuntu</span></div>
-      </div>
-    </div>
-    <div class="project-card reveal stagger-2">
-      <div class="project-header"><div class="project-num">02</div><div class="project-icon">🧪</div></div>
+      <div class="project-header"><div class="project-num">01</div><div class="project-icon">⚛️</div></div>
       <div class="project-body">
         <div class="project-title">QGAN for Drug Discovery</div>
         <p class="project-desc">Research: 7-qubit Quantum GAN (Qiskit + TorchConnector) for property-driven molecular generation. Hybrid quantum–classical architecture with SELFIES encoding and template-swap reconstruction, targeting HCNT-optimized compounds from a 44-molecule training set.</p>
         <div class="project-stack"><span class="stack-tag">Qiskit</span><span class="stack-tag">PyTorch</span><span class="stack-tag">SELFIES</span><span class="stack-tag">QML</span><span class="stack-tag">Python</span></div>
       </div>
     </div>
-    <div class="project-card reveal stagger-3">
-      <div class="project-header"><div class="project-num">03</div><div class="project-icon">🩻</div></div>
+    <div class="project-card reveal stagger-2">
+      <div class="project-header"><div class="project-num">02</div><div class="project-icon">🩻</div></div>
       <div class="project-body">
         <div class="project-title">XRayGen</div>
         <p class="project-desc">Django web app for automated medical image analysis — VGG-16 CNN + Mistral-7B predict fracture conditions and auto-generate detailed PDF diagnostic reports. Handles up to 100 X-ray uploads/day.</p>
         <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">VGG-16</span><span class="stack-tag">Mistral-7B</span><span class="stack-tag">Django</span><span class="stack-tag">ReportLab</span></div>
       </div>
     </div>
-    <div class="project-card reveal stagger-4">
-      <div class="project-header"><div class="project-num">04</div><div class="project-icon">🎬</div></div>
+    <div class="project-card reveal stagger-3">
+      <div class="project-header"><div class="project-num">03</div><div class="project-icon">🎬</div></div>
       <div class="project-body">
         <div class="project-title">Movie Recommender System</div>
         <p class="project-desc">NLP-driven recommendation engine using Bag-of-Words embeddings and cosine similarity — interactive Streamlit app delivering 5 personalized suggestions in real time.</p>
         <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">NLP/BoW</span><span class="stack-tag">Cosine Similarity</span><span class="stack-tag">Streamlit</span></div>
       </div>
     </div>
-    <div class="project-card reveal stagger-1">
-      <div class="project-header"><div class="project-num">05</div><div class="project-icon">🖥️</div></div>
+    <div class="project-card reveal stagger-4">
+      <div class="project-header"><div class="project-num">04</div><div class="project-icon">🖥️</div></div>
       <div class="project-body">
         <div class="project-title">Mindspace</div>
         <p class="project-desc">Developer-friendly GUI API on top of Tkinter, abstracting boilerplate so developers build interactive GUI applications with up to 50% less code.</p>
@@ -451,6 +355,14 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify
   </div>
 </section>
 
+<section id="achievements">
+  <div class="section-label reveal" data-num="08">Achievements</div>
+  <h2 class="section-title reveal">Milestones</h2>
+  <div class="ach-list">
+    <div class="ach-item reveal stagger-1"><span class="ach-icon">🏆</span><div class="ach-text">Finalist — Shooting Stars Hackathon, Shooting Stars Foundation & Persistent</div></div>
+    <div class="ach-item reveal stagger-2"><span class="ach-icon">🎓</span><div class="ach-text">CGPA 8.8 — Bachelor of Computer Engineering</div></div>
+  </div>
+</section>
 
 <section id="contact">
   <div class="contact-glow"></div>
@@ -460,11 +372,8 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify
     <p class="contact-sub reveal">Open to research collabs, internship opportunities, and interesting builds. Drop a message — I respond fast.</p>
     <div class="contact-links reveal">
       <a href="mailto:shivani27nyamgoud@gmail.com" class="contact-link">✉ Email</a>
-      <a href="https://www.linkedin.com/in/shivani-nyamgouda-42786b272/"
-   target="_blank" rel="noopener noreferrer" class="contact-link">
-   in LinkedIn
-</a>
-      <a href="https://github.com/Shivaniny27" target="_blank" class="contact-link">⌥ GitHub</a>
+      <a href="https://www.linkedin.com/in/shivani-nyamgouda-42786b272/" target="_blank" rel="noopener noreferrer" class="contact-link">in LinkedIn</a>
+      <a href="https://github.com/Shivaniny27" target="_blank" rel="noopener noreferrer" class="contact-link">⌥ GitHub</a>
     </div>
   </div>
 </section>
@@ -472,7 +381,6 @@ footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify
 <footer><span>© 2025 Shivani Nyamgouda</span><span>Chicago · DePaul University</span></footer>
 
 <script>
-// CURSOR
 const cursor=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{
@@ -480,17 +388,11 @@ document.addEventListener('mousemove',e=>{
   cursor.style.left=mx+'px';cursor.style.top=my+'px';
 });
 (function animate(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animate)})();
-
-// CURSOR GROW ON HOVER
 document.querySelectorAll('a,button,.skill-tag,.hack-card,.project-card,.stat-card').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';cursor.style.background='var(--accent3)';ring.style.width='54px';ring.style.height='54px';ring.style.opacity='.3'});
   el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';cursor.style.background='var(--accent)';ring.style.width='36px';ring.style.height='36px';ring.style.opacity='1'});
 });
-
-// NAV SCROLL
 window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>50));
-
-// PARTICLES
 const pc=document.getElementById('particles'),colors=['#ff3c6e','#7c3aed','#00d4aa','#f59e0b'];
 for(let i=0;i<40;i++){
   const p=document.createElement('div');p.className='particle';
@@ -498,8 +400,6 @@ for(let i=0;i<40;i++){
   p.style.cssText=`width:${s}px;height:${s}px;background:${c};left:${Math.random()*100}%;--dx:${(Math.random()-.5)*200}px;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s`;
   pc.appendChild(p);
 }
-
-// SCROLL REVEAL + COUNTER
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting)return;
@@ -514,14 +414,10 @@ const obs=new IntersectionObserver(entries=>{
   });
 },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
-
-// PARALLAX HERO
 window.addEventListener('scroll',()=>{
   const b=document.querySelector('.hero-bg-text');
   if(b)b.style.transform=`translate(-50%,calc(-50% + ${scrollY*.15}px))`;
 });
-
-// SMOOTH SCROLL
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   const el=document.querySelector(a.getAttribute('href'));
